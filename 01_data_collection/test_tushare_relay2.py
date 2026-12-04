@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import requests, json
 
-TOKEN = "YOUR_TUSHARE_RELAY_TOKEN"
+TOKEN = "f26a5f9e7d0e0c045a7eee1bbb11c402ffd4458f357995f7c7a9dc67"
 BASE = "https://t.xiaodefa.top/"
 
 def call(api_name, params=None, fields=""):

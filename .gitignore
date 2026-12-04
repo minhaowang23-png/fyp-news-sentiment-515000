@@ -8,6 +8,19 @@
 *.docx
 *.html
 
+# LaTeX 报告插图例外（源图体积小，纳入仓库以便完整编译）
+!06_latex_report/fig/
+!06_latex_report/fig/*.png
+
+# LaTeX 编译中间产物
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
 # Python
 __pycache__/
 *.pyc

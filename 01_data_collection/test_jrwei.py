@@ -12,8 +12,8 @@ def fetch(page, pageSize=20):
     params = {
         'page': str(page),
         'pageSize': str(pageSize),
-        'token': 'YOUR_JRWEI_TOKEN',
-        'tokenCode': 'YOUR_JRWEI_TOKEN_CODE',
+        'token': '0f5cdad1-fe74-d523-437f-c9760d5265fb',
+        'tokenCode': 'e7ca328c73d173f1a691c239a80f495e',
     }
     r = requests.get('https://kuaixun.jrjr.com:4338/get.php', params=params, headers=headers, timeout=20)
     return r

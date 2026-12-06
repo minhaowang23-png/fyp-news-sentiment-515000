@@ -282,14 +282,13 @@ The following work has been completed in Semester 1:
 \item \textbf{Multi-factor regression:} the sentiment factor is not significant after controlling for the Carhart four factors.
 \end{itemize}
 
-Table~\ref{tab:descriptive} reports descriptive statistics for the three daily sentiment factors and the ETF excess return over 2026-H1. The three methods put the factor at different average levels --- the dictionary score is the most positive on average (0.454), while FinBERT (0.239) and DeepSeek (0.268) sit closer to zero --- but they are strongly correlated with one another (pairwise correlations of 0.87--0.95, Panel~B), so the three measures mostly capture the same sentiment signal. The excess return has a small positive mean of 0.005 with a daily standard deviation of 0.022.
+Table~\ref{tab:descriptive} reports descriptive statistics for the three daily sentiment factors and the ETF excess return over 2026-H1. The three methods put the factor at different average levels --- the dictionary score is the most positive on average (0.454), while FinBERT (0.239) and DeepSeek (0.268) sit closer to zero --- but they are strongly correlated with one another (Table~\ref{tab:correlations}), so the three measures mostly capture the same sentiment signal. The excess return has a small positive mean of 0.005 with a daily standard deviation of 0.022.
 
 \begin{table}[H]
 \centering
 \small
-\caption{Descriptive statistics and pairwise correlations (2026-H1).}
+\caption{Descriptive statistics (2026-H1).}
 \label{tab:descriptive}
-\textbf{Panel A: Descriptive statistics}\par
 \begin{tabular}{lccccccc}
 \toprule
  & Mean & Median & SD & Min & Max & Skew. & Kurt. \\
@@ -301,10 +300,13 @@ DeepSeek & 0.2682 & 0.2734 & 0.0654 & 0.0842 & 0.4050 & $-0.35$ & $-0.31$ \\
 Excess return & 0.0049 & 0.0056 & 0.0224 & $-0.0424$ & 0.0657 & 0.15 & $-0.43$ \\
 \bottomrule
 \end{tabular}
+\end{table}
 
-\vspace{0.7em}
-
-\textbf{Panel B: Pairwise correlations}\par
+\begin{table}[H]
+\centering
+\small
+\caption{Pairwise correlations of the three sentiment factors (2026-H1).}
+\label{tab:correlations}
 \begin{tabular}{lccc}
 \toprule
  & Dictionary & FinBERT & DeepSeek \\

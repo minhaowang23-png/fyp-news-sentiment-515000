@@ -49,37 +49,53 @@
 % ==================== COVER ====================
 \begin{titlepage}
 \centering
-\vspace*{1.2cm}
+\singlespacing
+\setlength{\parskip}{0pt}
 
-{\large\bfseries Using Large Language Models for Sentiment Analysis\\[0.25em]
-to Predict the Excess Returns of a Technology ETF\par}
+\vspace*{1.5cm}
 
-\vspace{0.8cm}
+% English title — bold, largest
+{\Large\bfseries Using Large Language Models for\\[0.4em]
+Sentiment Analysis to Predict the\\[0.4em]
+Excess Returns of a Technology ETF\par}
+
+\vspace{1.4cm}
+% Chinese title — normal weight
 {\large 利用大语言模型进行情绪分析以预测科技 ETF 的超额收益\par}
 
-\vspace{1.6cm}
+\vspace{2.0cm}
+% Report type
 {\large An Interim Report\par}
-\vspace{0.3cm}
-{\large submitted to the School of Mathematics \& Physics\par}
-{\large of Xi'an Jiaotong-Liverpool University\par}
-\vspace{0.3cm}
-{\large in partial fulfilment for the award of the degree of\par}
-{\large BSc Financial Mathematics\par}
-
-\vspace{1.6cm}
-{\large By\par}
-\vspace{0.3cm}
-{\large Wang Minhao\par}
-{\large 2360754\par}
 
 \vspace{1.2cm}
-{\large Supervisor: Dehui Yang\par}
+{\normalsize submitted to the School of Mathematics \& Physics\par}
+{\normalsize Xi'an Jiaotong-Liverpool University\par}
+
+\vspace{0.8cm}
+{\normalsize in partial fulfilment of the requirements for the degree of\par}
+
+\vspace{0.8cm}
+% Degree — bold
+{\large\bfseries BSc Financial Mathematics\par}
+
+\vspace{1.2cm}
+{\normalsize by\par}
+
+\vspace{0.5cm}
+% Name — bold
+{\large\bfseries Wang Minhao\par}
+
+\vspace{0.3cm}
+{\normalsize Student ID: 2360754\par}
+
+\vspace{1.2cm}
+{\normalsize Supervisor: Dehui Yang\par}
 
 \vfill
 \includegraphics[width=2.7cm]{fig/xjtluicon.jpg}
 
-\vspace{0.6cm}
-{\large November 22, 2026\par}
+\vspace{0.5cm}
+{\normalsize November 22, 2026\par}
 \end{titlepage}
 
 % ==================== ABSTRACT ====================
@@ -181,7 +197,7 @@ Date: \underline{December 4, 2026}
 % ==================== 1. INTRODUCTION ====================
 \section{Introduction and Project Scope}
 
-Behavioural finance has long argued that investor sentiment, as well as fundamentals, drives asset prices \cite{delong1990,baker2006}. As financial media and social platforms have grown, news text has become easier to obtain and analyse, which makes it a natural input for measuring sentiment and testing whether it forecasts returns. Tetlock \cite{tetlock2007} was one of the first to show that the tone of media content predicts market returns, and many later studies have found that textual sentiment carries information about stock returns \cite{tetlock2008,jiang2019,garcia2013}.
+Behavioural finance has long argued that investor sentiment, as well as fundamentals, drives asset prices \cite{baker2006}. As financial media and social platforms have grown, news text has become easier to obtain and analyse, which makes it a natural input for measuring sentiment and testing whether it forecasts returns. Tetlock \cite{tetlock2007} was one of the first to show that the tone of media content predicts market returns, and many later studies have found that textual sentiment carries information about stock returns \cite{tetlock2008}.
 
 Two things are still missing from this work. First, researchers measure sentiment in many different ways, and few studies compare these methods on the same data, so it is hard to tell whether a result reflects the data or just the method that was used. Second, most studies focus on broad market indices or individual stocks, and sector-level funds such as technology ETFs receive less attention, even though their concentrated holdings may make them more sensitive to sector-specific news. To my knowledge, few studies have compared dictionary, pre-trained language model, and large language model sentiment measures on the same Chinese technology-news data.
 
@@ -200,7 +216,7 @@ The remainder of this report is organised as follows. Section~2 reviews the rele
 The idea that sentiment affects returns comes from models of noise traders, who trade on sentiment and push prices away from fundamentals, and from the limits to arbitrage that stop rational traders from fully correcting these mispricings \cite{delong1990}. Baker and Wurgler \cite{baker2006} show empirically that waves of sentiment have larger effects on stocks that are hard to value and costly to arbitrage, such as small, young, and volatile stocks. This framework motivates the hypothesis that sentiment may carry predictive power for returns, while also suggesting that such power may be concentrated in particular assets or periods.
 
 \subsection{Measuring textual sentiment}
-The technology for measuring textual sentiment has evolved through three generations. Dictionary methods count the frequency of positive and negative words using a lexicon, and remain widely used because of their transparency and reproducibility. Loughran and McDonald \cite{loughran2011} demonstrated that general-purpose dictionaries misclassify financial words and constructed finance-specific word lists; in the Chinese context, Jiang et al.\ \cite{jiang2021} built the Chinese Financial Sentiment Dictionary (CFSD), which underpins the dictionary method in this project. Machine-learning methods, in particular pre-trained language models, improved accuracy by learning contextual representations from financial corpora: Malo et al.\ \cite{malo2014} contributed the Financial PhraseBank dataset, and Araci \cite{araci2019} introduced FinBERT, which fine-tunes BERT on financial text and achieves state-of-the-art sentiment classification. Most recently, large language models have been applied directly to sentiment scoring. Lopez-Lira and Tang \cite{lopezlira2026} show that ChatGPT-based sentiment scores of news headlines predict next-day stock returns and outperform conventional methods; Jiang et al.\ \cite{jiang2024,jiang2025} likewise find that LLM-based sentiment outperforms dictionary-based sentiment in predicting Chinese market returns.
+The technology for measuring textual sentiment has evolved through three generations. Dictionary methods count the frequency of positive and negative words using a lexicon, and remain widely used because of their transparency and reproducibility. Loughran and McDonald \cite{loughran2011} demonstrated that general-purpose dictionaries misclassify financial words and constructed finance-specific word lists; in the Chinese context, Jiang et al.\ \cite{jiang2021} built the Chinese Financial Sentiment Dictionary (CFSD), which underpins the dictionary method in this project. Machine-learning methods, in particular pre-trained language models, improved accuracy by learning contextual representations from financial corpora: Malo et al.\ \cite{malo2014} contributed the Financial PhraseBank dataset, and Araci \cite{araci2019} introduced FinBERT, which fine-tunes BERT on financial text and achieves state-of-the-art sentiment classification. Most recently, large language models have been applied directly to sentiment scoring. Lopez-Lira and Tang \cite{lopezlira2026} show that ChatGPT-based sentiment scores of news headlines predict next-day stock returns and outperform conventional methods; Jiang et al.\ \cite{jiang2024} find that LLM-based sentiment outperforms dictionary-based sentiment in predicting Chinese market returns, and deep-learning text models reach a similar conclusion \cite{jiang2025}.
 
 \subsection{News sentiment and stock returns}
 A large literature links media and news sentiment to stock returns. Tetlock \cite{tetlock2007} finds that high media pessimism predicts downward price pressure followed by reversion, and Tetlock et al.\ \cite{tetlock2008} show that negative-word frequency in firm-specific news forecasts lower earnings and returns. Jiang et al.\ \cite{jiang2019} construct a manager sentiment index from corporate disclosures and find it is a strong negative predictor of aggregate returns. In the Chinese market, Gu and Zhang \cite{gu2022} document that higher news sentiment risk is associated with lower excess returns, and Zhang et al.\ \cite{zhang2024} and He et al.\ \cite{he2024} find that news-derived sentiment predicts Chinese stock returns. However, the predictive power of sentiment is not uniform: Garcia \cite{garcia2013} shows it is concentrated in recessions, and Antweiler and Frank \cite{antweiler2004} find that forum sentiment has statistically significant but economically small effects.
@@ -209,7 +225,7 @@ A large literature links media and news sentiment to stock returns. Tetlock \cit
 To isolate the incremental predictive power of sentiment beyond standard risk factors, the project adopts the Carhart \cite{carhart1997} four-factor model, which extends the Fama--French \cite{fama1993} three-factor model (market, size, value) with a momentum factor. A sentiment factor is added on top of these four factors, and the incremental contribution is assessed through the change in $R^2$ and the statistical significance of the sentiment coefficient.
 
 \subsection{Research gap and position of this study}
-The literature leaves three questions open. First, sentiment is measured by dictionary, machine-learning, and LLM methods, but studies rarely test these methods on the same data, so it is unclear how much the results depend on the method chosen. Second, the evidence focuses on broad indices and individual stocks, while sector-level technology funds get less attention, even though their concentrated holdings may make them especially sensitive to sentiment \cite{baker2006}. Third, the predictive power of sentiment depends on context \cite{garcia2013,antweiler2004}, so it needs to be checked within one market rather than assumed to be stable. This project addresses these questions by comparing three generations of sentiment methods on a single Chinese technology-news corpus and testing their predictive power for the excess returns of a technology ETF within a factor-model framework.
+The literature leaves three questions open. First, sentiment is measured by dictionary, machine-learning, and LLM methods, but studies rarely test these methods on the same data, so it is unclear how much the results depend on the method chosen. Second, the evidence focuses on broad indices and individual stocks, while sector-level technology funds get less attention, even though their concentrated holdings may make them especially sensitive to sentiment \cite{baker2006}. Third, the predictive power of sentiment depends on context \cite{garcia2013}, so it needs to be checked within one market rather than assumed to be stable. This project addresses these questions by comparing three generations of sentiment methods on a single Chinese technology-news corpus and testing their predictive power for the excess returns of a technology ETF within a factor-model framework.
 
 % ==================== 3. METHODOLOGY ====================
 \section{Methodology}
@@ -402,7 +418,7 @@ In Semester 2 I will focus on consolidating the results, extending the robustnes
 \begin{itemize}
 \item Extend the DeepSeek scoring to a longer window if the budget allows, and re-run the univariate and multi-factor tests on a longer sample.
 \item Conduct additional robustness checks: alternative lag structures ($t+2$ to $t+5$), weekly and monthly aggregation, market-adjusted returns ($R - R_m$) in addition to excess returns, and sub-sample analysis by sentiment regime.
-\item \textbf{Cross-sectional analysis.} Extend the analysis from the single-ETF time series to a cross-section of individual technology stocks. On each trading day, sort stocks by their sentiment score and form a long--short portfolio (long the most positive, short the most negative), then estimate its alpha with the Carhart four-factor model. This is the mainstream approach in the literature (e.g., \cite{lopezlira2026,kim2022}) and gives much richer information than a single time series, together with a natural hedge against market movements. It will test whether the null result is specific to the time-series setting or reflects a genuine absence of predictability.
+\item \textbf{Cross-sectional analysis.} Extend the analysis from the single-ETF time series to a cross-section of individual technology stocks. On each trading day, sort stocks by their sentiment score and form a long--short portfolio (long the most positive, short the most negative), then estimate its alpha with the Carhart four-factor model \cite{kim2022}. This is the mainstream approach in the literature \cite{lopezlira2026} and gives much richer information than a single time series, together with a natural hedge against market movements. It will test whether the null result is specific to the time-series setting or reflects a genuine absence of predictability.
 \item Write the full dissertation, integrating the introduction, literature review, methodology, results, and discussion.
 \end{itemize}
 

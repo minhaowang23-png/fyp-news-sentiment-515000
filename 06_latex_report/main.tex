@@ -422,12 +422,12 @@ Technically, I developed several practical skills. These include Chinese text se
 \section{Plan and Timeline for Semester 2}
 
 In Semester 2 I will focus on consolidating the results, extending the robustness checks, and writing the full dissertation. My planned milestones are:
-\begin{itemize}
+\begin{enumerate}
 \item Extend the DeepSeek scoring to a longer window if the budget allows. Then re-run the univariate and multi-factor tests on a longer sample.
 \item Conduct additional robustness checks: alternative lag structures ($t+2$ to $t+5$), weekly and monthly aggregation, market-adjusted returns ($R - R_m$) in addition to excess returns, and sub-sample analysis by sentiment regime.
 \item \textbf{Cross-sectional analysis.} Extend the analysis from the single-ETF time series to a cross-section of individual technology stocks. On each trading day, sort stocks by their sentiment score and form a long--short portfolio (long the most positive, short the most negative). Then estimate its alpha with the Carhart four-factor model \cite{kim2022}. This is the mainstream approach in the literature. It gives much richer information than a single time series, together with a natural hedge against market movements \cite{lopezlira2026}. It will test whether the null result is specific to the time-series setting or reflects a genuine absence of predictability.
 \item Write the full dissertation, integrating the introduction, literature review, methodology, results, and discussion.
-\end{itemize}
+\end{enumerate}
 
 Table~\ref{tab:timeline} presents the proposed timeline for Semester 2.
 
@@ -453,21 +453,21 @@ May--June 2027 & Revise, finalise and submit & Final thesis submission \\
 \section{Main Challenges and Risk Mitigation}
 
 The main challenges I have met or expect to meet, and how I plan to handle them, are:
-\begin{itemize}
+\begin{enumerate}
 \item \textbf{Content moderation.} A small number of news items (14 out of 197{,}057) were blocked by the LLM's content moderation and had to be excluded. I flagged and documented the exclusion. The exclusion makes no real difference to the aggregate factor because it is such a tiny share.
 \item \textbf{A null result.} The core finding is that daily news sentiment has no detectable predictive power for next-day ETF excess returns. I treat this as a real finding and will check whether predictive power shows up at lower frequencies or in specific regimes.
 \item \textbf{Noise and short samples.} Daily ETF returns are noisy and the sample is quite short, which limits statistical power. I will deal with this through robustness checks (Section~6) and, where possible, a longer estimation window.
 \item \textbf{Cost and time of LLM scoring.} Scoring the whole corpus with an LLM is expensive, so I have to trade off sample length against budget. For now I prioritise a cost-effective sub-sample and reuse all the stored scores. This means additional analyses do not require re-scoring.
-\end{itemize}
+\end{enumerate}
 
 % ==================== 8. SKILLS TO DEVELOP ====================
 \section{Skills and Knowledge to Develop}
 
-\begin{itemize}
+\begin{enumerate}
 \item More advanced asset-pricing econometrics. This includes predictive-regression inference with persistent regressors and Newey--West standard errors.
 \item Fine-tuning of domain-specific language models for Chinese financial text.
 \item Academic writing and the presentation of null results in finance.
-\end{itemize}
+\end{enumerate}
 
 % ==================== REFERENCES ====================
 \newpage

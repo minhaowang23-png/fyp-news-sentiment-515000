@@ -202,7 +202,7 @@ Date: \underline{December 4, 2026}
 % ==================== 1. INTRODUCTION ====================
 \section{Introduction and Project Scope}
 
-Behavioural finance has long argued that investor sentiment, as well as fundamentals, drives asset prices \cite{baker2006}. As financial media and social platforms have grown, news text has become easier to obtain and analyse. This makes it a natural input for measuring sentiment and testing whether it forecasts returns. Tetlock was one of the first to show that the tone of media content predicts market returns \cite{tetlock2007}. Many later studies have found that textual sentiment carries information about stock returns \cite{tetlock2008}.
+Behavioural finance has long argued that investor sentiment, as well as fundamentals, drives asset prices \cite{baker2006}. As financial media and social platforms have grown, news text has become easier to obtain and analyse, making it a natural input for measuring sentiment and testing whether it forecasts returns. Tetlock was one of the first to show that the tone of media content predicts market returns \cite{tetlock2007}. Many later studies have found that textual sentiment carries information about stock returns \cite{tetlock2008}.
 
 Two things are still missing from this work. First, researchers measure sentiment in many different ways. Few studies compare these methods on the same data, so it is hard to tell whether a result reflects the data or just the method used. Second, most studies focus on broad market indices or individual stocks. Sector-level funds such as technology ETFs receive less attention, even though their concentrated holdings may make them more sensitive to sector-specific news. To my knowledge, few studies have compared dictionary, pre-trained language model, and large language model sentiment measures on the same Chinese technology-news data.
 
@@ -210,7 +210,7 @@ My main research question is therefore: can news sentiment predict the excess re
 
 I measure sentiment with three methods in parallel: (i) a dictionary-based approach built on a Chinese financial sentiment lexicon; (ii) a pre-trained financial language model, FinBERT; and (iii) a general-purpose large language model (LLM), DeepSeek, prompted to score news sentiment \cite{jiang2021,araci2019}. Comparing the three methods lets me check whether the choice of measurement method changes the conclusions.
 
-The scope of the project is as follows. The asset I study is the 515000 technology ETF, a representative technology-sector index fund in China. The explanatory variable is a daily aggregated news sentiment factor built from Chinese technology news (approximately 1.04 million news items from 2021 to 2026). The dependent variable is the daily excess return of the ETF. It is defined as the ETF daily return minus the daily risk-free rate ($R - R_f$), following standard asset-pricing practice \cite{fama1993}. The sample window for the main comparison is the first half of 2026 (January to June).
+The scope of the project is as follows. The asset I study is the 515000 technology ETF, a representative technology-sector index fund in China. The explanatory variable is a daily aggregated news sentiment factor built from Chinese technology news (approximately 1.04 million news items from 2021 to 2026). The dependent variable is the daily excess return of the ETF, defined as the ETF daily return minus the daily risk-free rate ($R - R_f$), following standard asset-pricing practice \cite{fama1993}. The sample window for the main comparison is the first half of 2026 (January to June).
 
 The remainder of this report is organised as follows. Section~2 reviews the relevant literature and identifies the research gap. Section~3 presents the methodology, including data, sentiment measurement, factor aggregation, and the testing design. Section~4 summarises the progress made to date, Section~5 reflects on the key learning, and Section~6 outlines the plan and timeline for Semester~2. Sections~7 and~8 discuss the main challenges and the new skills to be developed.
 
@@ -218,28 +218,28 @@ The remainder of this report is organised as follows. Section~2 reviews the rele
 \section{Literature Review}
 
 \subsection{Sentiment and asset pricing}
-The idea that sentiment affects returns comes from two lines of work. Noise-trader models describe traders who act on sentiment and push prices away from fundamentals. Limits to arbitrage stop rational traders from fully correcting these mispricings \cite{delong1990}. Baker and Wurgler show empirically that waves of sentiment hit some stocks harder than others. The effect is larger for stocks that are hard to value and costly to arbitrage, such as small, young, and volatile stocks \cite{baker2006}. This framework motivates the hypothesis that sentiment may carry predictive power for returns. It also suggests that such power may be concentrated in particular assets or periods.
+The idea that sentiment affects returns comes from two lines of work. Noise-trader models describe traders who act on sentiment and push prices away from fundamentals, while limits to arbitrage stop rational traders from fully correcting these mispricings \cite{delong1990}. Baker and Wurgler show empirically that waves of sentiment hit some stocks harder than others, with a larger effect for stocks that are hard to value and costly to arbitrage, such as small, young, and volatile stocks \cite{baker2006}. This framework motivates the hypothesis that sentiment may carry predictive power for returns, and it also suggests that such power may be concentrated in particular assets or periods.
 
 \subsection{Measuring textual sentiment}
-The technology for measuring textual sentiment has evolved through three generations. Dictionary methods count the frequency of positive and negative words using a lexicon. They remain widely used because they are transparent and reproducible. Loughran and McDonald demonstrated that general-purpose dictionaries misclassify financial words. They then constructed finance-specific word lists \cite{loughran2011}. In the Chinese context, Jiang et al.\ built the Chinese Financial Sentiment Dictionary (CFSD), which underpins the dictionary method in this project \cite{jiang2021}. Machine-learning methods, in particular pre-trained language models, improved accuracy. They learn contextual representations from financial corpora. Malo et al.\ contributed the Financial PhraseBank dataset \cite{malo2014}. Araci introduced FinBERT, which fine-tunes BERT on financial text and achieves state-of-the-art sentiment classification \cite{araci2019}. Most recently, large language models have been applied directly to sentiment scoring. Lopez-Lira and Tang show that ChatGPT-based sentiment scores of news headlines predict next-day stock returns and outperform conventional methods \cite{lopezlira2026}. Jiang et al.\ find that LLM-based sentiment outperforms dictionary-based sentiment in predicting Chinese market returns \cite{jiang2024}. Deep-learning text models reach a similar conclusion \cite{jiang2025}.
+The technology for measuring textual sentiment has evolved through three generations. Dictionary methods count the frequency of positive and negative words using a lexicon, and they remain widely used because they are transparent and reproducible. Loughran and McDonald demonstrated that general-purpose dictionaries misclassify financial words and then constructed finance-specific word lists \cite{loughran2011}. In the Chinese context, Jiang et al.\ built the Chinese Financial Sentiment Dictionary (CFSD), which underpins the dictionary method in this project \cite{jiang2021}. Machine-learning methods, in particular pre-trained language models, improved accuracy by learning contextual representations from financial corpora. Malo et al.\ contributed the Financial PhraseBank dataset \cite{malo2014}. Araci introduced FinBERT, which fine-tunes BERT on financial text and achieves state-of-the-art sentiment classification \cite{araci2019}. Most recently, large language models have been applied directly to sentiment scoring. Lopez-Lira and Tang show that ChatGPT-based sentiment scores of news headlines predict next-day stock returns and outperform conventional methods \cite{lopezlira2026}. Jiang et al.\ find that LLM-based sentiment outperforms dictionary-based sentiment in predicting Chinese market returns \cite{jiang2024}. Deep-learning text models reach a similar conclusion \cite{jiang2025}.
 
 \subsection{News sentiment and stock returns}
-A large literature links media and news sentiment to stock returns. Tetlock finds that high media pessimism predicts downward price pressure followed by reversion \cite{tetlock2007}. Tetlock et al.\ show that negative-word frequency in firm-specific news forecasts lower earnings and returns \cite{tetlock2008}. Jiang et al.\ construct a manager sentiment index from corporate disclosures. They find it is a strong negative predictor of aggregate returns \cite{jiang2019}. In the Chinese market, Gu and Zhang document that higher news sentiment risk is associated with lower excess returns \cite{gu2022}. Zhang et al.\ and He et al.\ find that news-derived sentiment predicts Chinese stock returns \cite{zhang2024,he2024}. However, the predictive power of sentiment is not uniform. Garcia shows it is concentrated in recessions \cite{garcia2013}. Antweiler and Frank find that forum sentiment has statistically significant but economically small effects \cite{antweiler2004}.
+A large literature links media and news sentiment to stock returns. Tetlock finds that high media pessimism predicts downward price pressure followed by reversion \cite{tetlock2007}. Tetlock et al.\ show that negative-word frequency in firm-specific news forecasts lower earnings and returns \cite{tetlock2008}. Jiang et al.\ construct a manager sentiment index from corporate disclosures and find it is a strong negative predictor of aggregate returns \cite{jiang2019}. In the Chinese market, Gu and Zhang document that higher news sentiment risk is associated with lower excess returns \cite{gu2022}. Zhang et al.\ and He et al.\ find that news-derived sentiment predicts Chinese stock returns \cite{zhang2024,he2024}. However, the predictive power of sentiment is not uniform, as Garcia shows it is concentrated in recessions \cite{garcia2013}. Antweiler and Frank find that forum sentiment has statistically significant but economically small effects \cite{antweiler2004}.
 
 \subsection{Factor models}
-The project uses the Carhart four-factor model to isolate the incremental predictive power of sentiment beyond standard risk factors. This model extends the Fama--French three-factor model (market, size, value) with a momentum factor \cite{carhart1997,fama1993}. A sentiment factor is added on top of these four factors. Its incremental contribution is assessed through the change in $R^2$ and the significance of the sentiment coefficient.
+The project uses the Carhart four-factor model, which extends the Fama--French three-factor model (market, size, value) with a momentum factor \cite{carhart1997,fama1993}, to isolate the incremental predictive power of sentiment beyond standard risk factors. A sentiment factor is added on top of these four factors, and its incremental contribution is assessed through the change in $R^2$ and the significance of the sentiment coefficient.
 
 \subsection{Research gap and position of this study}
-The literature leaves three questions open. First, sentiment is measured by dictionary, machine-learning, and LLM methods. But studies rarely test these methods on the same data, so it is unclear how much the results depend on the method chosen. Second, the evidence focuses on broad indices and individual stocks. Sector-level technology funds get less attention, even though their concentrated holdings may make them especially sensitive to sentiment \cite{baker2006}. Third, the predictive power of sentiment depends on context. It needs to be checked within one market rather than assumed to be stable \cite{garcia2013}. This project addresses these questions directly. I compare three generations of sentiment methods on a single Chinese technology-news corpus. I then test their predictive power for the excess returns of a technology ETF within a factor-model framework.
+The literature leaves three questions open. First, sentiment is measured by dictionary, machine-learning, and LLM methods, but studies rarely test these methods on the same data, so it is unclear how much the results depend on the method chosen. Second, the evidence focuses on broad indices and individual stocks. Sector-level technology funds get less attention, even though their concentrated holdings may make them especially sensitive to sentiment \cite{baker2006}. Third, the predictive power of sentiment depends on context and needs to be checked within one market rather than assumed to be stable \cite{garcia2013}. This project addresses these questions directly: I compare three generations of sentiment methods on a single Chinese technology-news corpus and then test their predictive power for the excess returns of a technology ETF within a factor-model framework.
 
 % ==================== 3. METHODOLOGY ====================
 \section{Methodology}
 
 \subsection{Research design}
-The project uses a quantitative empirical design with three stages. The first stage constructs a daily news-sentiment factor from a large corpus of Chinese technology news, using three independent scoring methods. The second stage validates the reliability of the scoring through human annotation of a random sample. The third stage tests the predictive power of the factor for next-day ETF excess returns. It uses univariate analysis and a multi-factor regression. Throughout, look-ahead bias is controlled by matching the sentiment factor on day $t$ with returns on day $t+1$.
+The project uses a quantitative empirical design with three stages. The first stage constructs a daily news-sentiment factor from a large corpus of Chinese technology news, using three independent scoring methods. The second stage validates the reliability of the scoring through human annotation of a random sample. The third stage tests the predictive power of the factor for next-day ETF excess returns using univariate analysis and a multi-factor regression. Throughout, look-ahead bias is controlled by matching the sentiment factor on day $t$ with returns on day $t+1$.
 
 \subsection{Data}
-I use four data sources. News data: about 1.04 million Chinese technology news items (2021-01 to 2026-10). They were obtained through the Tushare interface from its 7$\times$24 global financial news feed, and then cleaned and de-duplicated. Return data: daily returns of the 515000 technology ETF. Risk-free rate: the daily risk-free rate from the CSMAR database (TRD\_Nrrate). Factor data: the Carhart four factors (MKT, SMB, HML, UMD) from CSMAR.
+I use four data sources. News data: about 1.04 million Chinese technology news items (2021-01 to 2026-10), obtained through the Tushare interface from its 7$\times$24 global financial news feed and then cleaned and de-duplicated. Return data: daily returns of the 515000 technology ETF. Risk-free rate: the daily risk-free rate from the CSMAR database (TRD\_Nrrate). Factor data: the Carhart four factors (MKT, SMB, HML, UMD) from CSMAR.
 
 \subsection{Sentiment measurement}
 Each news item is scored into a continuous sentiment value in $[-1, 1]$ by three independent methods. For the dictionary method, the text is tokenised with jieba and matched against the CFSD lexicon. The item score is the difference between positive and negative word counts, normalised by their sum \cite{jiang2021}:
@@ -260,14 +260,14 @@ S_t = \frac{1}{N_t} \sum_{i} s_{i,t}
 where $N_t$ is the number of news items on day $t$ and $s_{i,t}$ is the score of item $i$ on that day.
 
 \subsection{Validation}
-To check the reliability of the LLM scoring, I randomly sampled 100 news items. A human annotator scored them independently, without seeing the model's scores. The human and the LLM agreed on 81\% of the items (three-class accuracy). This gives a Cohen's kappa of 0.615, which indicates substantial agreement. They also agreed on the direction (positive vs negative) for 99 of the 100 items. This supports the validity of the scoring and makes the null result in Section~4 easier to interpret.
+To check the reliability of the LLM scoring, I randomly sampled 100 news items. A human annotator scored them independently, without seeing the model's scores. The human and the LLM agreed on 81\% of the items (three-class accuracy), giving a Cohen's kappa of 0.615, which indicates substantial agreement. They also agreed on the direction (positive vs negative) for 99 of the 100 items, which supports the validity of the scoring and makes the null result in Section~4 easier to interpret.
 
 \subsection{Testing design}
 The dependent variable is the daily excess return of the ETF:
 \begin{equation}
 R^{ex}_t = R_t - R^f_t
 \end{equation}
-where $R_t$ is the ETF daily return and $R^f_t$ is the daily risk-free rate. To avoid look-ahead bias, the sentiment factor on day $t$ is matched with the excess return on day $t+1$. Two complementary tests are conducted. First, a univariate (one-way) analysis plots the sentiment score against the next-day excess return, as a scatter plot with a fitted line. It also groups trading days into quintiles of sentiment to compare average excess returns, as a box plot. Second, the sentiment factor is added to the Carhart four-factor model:
+where $R_t$ is the ETF daily return and $R^f_t$ is the daily risk-free rate. To avoid look-ahead bias, the sentiment factor on day $t$ is matched with the excess return on day $t+1$. Two complementary tests are conducted. First, a univariate (one-way) analysis plots the sentiment score against the next-day excess return as a scatter plot with a fitted line, and it also groups trading days into quintiles of sentiment to compare average excess returns as a box plot. Second, the sentiment factor is added to the Carhart four-factor model:
 \begin{equation}
 R^{ex}_{t+1} = \alpha + \beta_M \mathrm{MKT}_t + \beta_S \mathrm{SMB}_t + \beta_H \mathrm{HML}_t + \beta_U \mathrm{UMD}_t + \gamma S_t + \varepsilon_t
 \end{equation}
@@ -286,7 +286,7 @@ The following work has been completed in Semester 1:
 \item Multi-factor regression: the sentiment factor is not significant after controlling for the Carhart four factors.
 \end{enumerate}
 
-Table~\ref{tab:descriptive} reports descriptive statistics for the three daily sentiment factors and the ETF excess return over 2026-H1. The three methods put the factor at different average levels. The dictionary score is the most positive on average (0.454). FinBERT (0.239) and DeepSeek (0.268) sit closer to zero. However, they are strongly correlated with one another (Table~\ref{tab:correlations}), so the three measures mostly capture the same sentiment signal. The excess return has a small positive mean of 0.005 with a daily standard deviation of 0.022.
+Table~\ref{tab:descriptive} reports descriptive statistics for the three daily sentiment factors and the ETF excess return over 2026-H1. The three methods put the factor at different average levels: the dictionary score is the most positive on average (0.454), while FinBERT (0.239) and DeepSeek (0.268) sit closer to zero. However, they are strongly correlated with one another (Table~\ref{tab:correlations}), so the three measures mostly capture the same sentiment signal. The excess return has a small positive mean of 0.005 with a daily standard deviation of 0.022.
 
 \begin{table}[H]
 \centering
@@ -322,7 +322,7 @@ DeepSeek & 0.872 & 0.945 & 1.000 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:oneway} summarises the univariate results. For all three methods the fitted slope is close to zero and none is statistically significant at the usual levels. This points to a genuine null result rather than a problem with the sentiment measurement. Figure~\ref{fig:oneway} shows the same relationship visually. A red least-squares line is fitted through each method's points, and the lines are essentially flat.
+Table~\ref{tab:oneway} summarises the univariate results. For all three methods the fitted slope is close to zero and none is statistically significant at the usual levels, pointing to a genuine null result rather than a problem with the sentiment measurement. Figure~\ref{fig:oneway} shows the same relationship visually, with a red least-squares line fitted through each method's points; the lines are essentially flat.
 
 \begin{table}[H]
 \centering
@@ -360,7 +360,7 @@ DeepSeek & $+0.0047$ & 0.15 & 0.884 & 0.0002 \\
 \label{fig:oneway}
 \end{figure}
 
-Figure~\ref{fig:boxplot} groups trading days into quintiles by sentiment. It plots the distribution of next-day excess returns in each group, with a red line connecting the group means. If sentiment had predictive power, the group means should move steadily from Q1 (most negative) to Q5 (most positive). For all three methods the means are flat across quintiles. There is no clear increasing or decreasing pattern, which matches the regression results.
+Figure~\ref{fig:boxplot} groups trading days into quintiles by sentiment and plots the distribution of next-day excess returns in each group, with a red line connecting the group means. If sentiment had predictive power, the group means should move steadily from Q1 (most negative) to Q5 (most positive). For all three methods the means are flat across quintiles. There is no clear increasing or decreasing pattern, which matches the regression results.
 
 \begin{figure}[H]
 \centering
@@ -383,7 +383,7 @@ Figure~\ref{fig:boxplot} groups trading days into quintiles by sentiment. It plo
 \label{fig:boxplot}
 \end{figure}
 
-Moving from a single factor to the Carhart model does not change the picture. Table~\ref{tab:carhart} adds each sentiment factor to the four-factor regression for the 2026-H1 window. The ETF excess return on day $t+1$ is the dependent variable. The sentiment coefficient is close to zero and insignificant for all three methods ($p > 0.25$). The added explanatory power is negligible ($\Delta R^2 \le 0.003$). The baseline four-factor $R^2$ is 0.7755, so the four factors alone already capture most of the variation. The same holds over the full 2021--2026 sample ($n = 1372$). The sentiment coefficient is 0.0024 ($p=0.289$) for the dictionary and 0.0026 ($p=0.234$) for FinBERT. So the null result is not just due to the short sample.
+Moving from a single factor to the Carhart model does not change the picture. Table~\ref{tab:carhart} adds each sentiment factor to the four-factor regression for the 2026-H1 window. The ETF excess return on day $t+1$ is the dependent variable. The sentiment coefficient is close to zero and insignificant for all three methods ($p > 0.25$). The added explanatory power is negligible ($\Delta R^2 \le 0.003$). The baseline four-factor $R^2$ is 0.7755, so the four factors alone already capture most of the variation. The same holds over the full 2021--2026 sample ($n = 1372$): the sentiment coefficient is 0.0024 ($p=0.289$) for the dictionary and 0.0026 ($p=0.234$) for FinBERT, so the null result is not just due to the short sample.
 
 \begin{table}[H]
 \centering
@@ -414,7 +414,7 @@ $\Delta R^2$ & 0.0027 & 0.0011 & 0.0002 \\
 % ==================== 5. KEY LEARNING ====================
 \section{Key Learning and Understanding}
 
-Through this semester's work I now understand the whole process of building and testing a textual sentiment factor. The main lesson is to separate two questions: whether the sentiment score is correct, and whether it actually forecasts returns. A null result is not a failure. Because I checked the scoring against a human (kappa = 0.615), the absence of a significant relationship is a reliable negative finding rather than a sign that the scoring was done badly.
+Through this semester's work I now understand the whole process of building and testing a textual sentiment factor. The main lesson is to separate two questions: whether the sentiment score is correct, and whether it actually forecasts returns. A null result is not a failure, because I checked the scoring against a human (kappa = 0.615), the absence of a significant relationship is a reliable negative finding rather than a sign that the scoring was done badly.
 
 Technically, I developed several practical skills. These include Chinese text segmentation and lexicon scoring, deterministic inference with pre-trained language models, and batched API calls to a large language model. I also learned daily aggregation of high-frequency text data and regression analysis with standard asset-pricing factors.
 
@@ -423,9 +423,9 @@ Technically, I developed several practical skills. These include Chinese text se
 
 In Semester 2 I will focus on consolidating the results, extending the robustness checks, and writing the full dissertation. My planned milestones are:
 \begin{enumerate}
-\item Extend the DeepSeek scoring to a longer window if the budget allows. Then re-run the univariate and multi-factor tests on a longer sample.
+\item Extend the DeepSeek scoring to a longer window if the budget allows, and then re-run the univariate and multi-factor tests on a longer sample.
 \item Conduct additional robustness checks: alternative lag structures ($t+2$ to $t+5$), weekly and monthly aggregation, market-adjusted returns ($R - R_m$) in addition to excess returns, and sub-sample analysis by sentiment regime.
-\item \textbf{Cross-sectional analysis.} Extend the analysis from the single-ETF time series to a cross-section of individual technology stocks. On each trading day, sort stocks by their sentiment score and form a long--short portfolio (long the most positive, short the most negative). Then estimate its alpha with the Carhart four-factor model \cite{kim2022}. This is the mainstream approach in the literature. It gives much richer information than a single time series, together with a natural hedge against market movements \cite{lopezlira2026}. It will test whether the null result is specific to the time-series setting or reflects a genuine absence of predictability.
+\item \textbf{Cross-sectional analysis.} Extend the analysis from the single-ETF time series to a cross-section of individual technology stocks. On each trading day, sort stocks by their sentiment score and form a long--short portfolio (long the most positive, short the most negative), and then estimate its alpha with the Carhart four-factor model \cite{kim2022}. This is the mainstream approach in the literature, giving much richer information than a single time series, together with a natural hedge against market movements \cite{lopezlira2026}, and it will test whether the null result is specific to the time-series setting or reflects a genuine absence of predictability.
 \item Write the full dissertation, integrating the introduction, literature review, methodology, results, and discussion.
 \end{enumerate}
 
@@ -461,17 +461,17 @@ Week 13 & Submission of the Revised Final Report & Revised Final Report submitte
 
 The main challenges I have met or expect to meet, and how I plan to handle them, are:
 \begin{enumerate}
-\item \textbf{Content moderation.} A small number of news items (14 out of 197{,}057) were blocked by the LLM's content moderation and had to be excluded. I flagged and documented the exclusion. The exclusion makes no real difference to the aggregate factor because it is such a tiny share.
+\item \textbf{Content moderation.} A small number of news items (14 out of 197{,}057) were blocked by the LLM's content moderation and had to be excluded. I flagged and documented the exclusion, which makes no real difference to the aggregate factor because it is such a tiny share.
 \item \textbf{A null result.} The core finding is that daily news sentiment has no detectable predictive power for next-day ETF excess returns. I treat this as a real finding and will check whether predictive power shows up at lower frequencies or in specific regimes.
 \item \textbf{Noise and short samples.} Daily ETF returns are noisy and the sample is quite short, which limits statistical power. I will deal with this through robustness checks (Section~6) and, where possible, a longer estimation window.
-\item \textbf{Cost and time of LLM scoring.} Scoring the whole corpus with an LLM is expensive, so I have to trade off sample length against budget. For now I prioritise a cost-effective sub-sample and reuse all the stored scores. This means additional analyses do not require re-scoring.
+\item \textbf{Cost and time of LLM scoring.} Scoring the whole corpus with an LLM is expensive, so I have to trade off sample length against budget. For now I prioritise a cost-effective sub-sample and reuse all the stored scores, so additional analyses do not require re-scoring.
 \end{enumerate}
 
 % ==================== 8. SKILLS TO DEVELOP ====================
 \section{Skills and Knowledge to Develop}
 
 \begin{enumerate}
-\item More advanced asset-pricing econometrics. This includes predictive-regression inference with persistent regressors and Newey--West standard errors.
+\item More advanced asset-pricing econometrics, including predictive-regression inference with persistent regressors and Newey--West standard errors.
 \item Fine-tuning of domain-specific language models for Chinese financial text.
 \item Academic writing and the presentation of null results in finance.
 \end{enumerate}

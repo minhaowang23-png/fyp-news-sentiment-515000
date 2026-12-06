@@ -19,6 +19,7 @@
 \usepackage{booktabs}
 \usepackage{subcaption}
 \usepackage{array}
+\usepackage{float}
 
 % ---- Hyperlinks (silent) ----
 \usepackage[hidelinks]{hyperref}
@@ -283,10 +284,10 @@ The following work has been completed in Semester 1:
 
 Table~\ref{tab:descriptive} reports descriptive statistics for the three daily sentiment factors and the ETF excess return over 2026-H1. The three methods put the factor at different average levels --- the dictionary score is the most positive on average (0.454), while FinBERT (0.239) and DeepSeek (0.268) sit closer to zero --- but they are strongly correlated with one another (pairwise correlations of 0.87--0.95, Panel~B), so the three measures mostly capture the same sentiment signal. The excess return has a small positive mean of 0.005 with a daily standard deviation of 0.022.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
-\caption{Panel A: descriptive statistics of the daily sentiment factors and the ETF excess return; Panel B: pairwise correlations of the three factors (2026-H1, $n=116$).}
+\caption{Descriptive statistics and pairwise correlations (2026-H1).}
 \label{tab:descriptive}
 \textbf{Panel A: Descriptive statistics}\par
 \begin{tabular}{lccccccc}
@@ -315,11 +316,11 @@ DeepSeek & 0.872 & 0.945 & 1.000 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:oneway} summarises the univariate results. For all three methods the fitted slope is close to zero and none is statistically significant at the usual levels. This points to a genuine null result rather than a problem with the sentiment measurement.
+Table~\ref{tab:oneway} summarises the univariate results. For all three methods the fitted slope is close to zero and none is statistically significant at the usual levels. This points to a genuine null result rather than a problem with the sentiment measurement. Figure~\ref{fig:oneway} shows the same relationship visually, with a red least-squares line fitted through each method's points; the lines are essentially flat.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Univariate relationship between daily sentiment and next-day excess return (2026-H1, $n=116$).}
+\caption{Univariate sentiment--return regressions (2026-H1).}
 \label{tab:oneway}
 \begin{tabular}{lcccc}
 \toprule
@@ -332,7 +333,7 @@ DeepSeek & $+0.0047$ & 0.15 & 0.884 & 0.0002 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{subfigure}{0.32\textwidth}
   \centering
@@ -349,13 +350,13 @@ DeepSeek & $+0.0047$ & 0.15 & 0.884 & 0.0002 \\
   \includegraphics[width=\linewidth]{fig/fig_deepseek.png}
   \caption{DeepSeek}
 \end{subfigure}
-\caption{Daily sentiment against next-day excess return for the three methods (2026-H1). Red lines are least-squares fits; all slopes are statistically indistinguishable from zero.}
+\caption{Daily sentiment against next-day excess return, by method (2026-H1).}
 \label{fig:oneway}
 \end{figure}
 
-Figure~\ref{fig:boxplot} groups trading days into quintiles by sentiment and plots the distribution of next-day excess returns in each group. If sentiment had predictive power, the group means should move steadily from Q1 (most negative) to Q5 (most positive). For all three methods the means are flat across quintiles, with no clear increasing or decreasing pattern, which matches the regression results.
+Figure~\ref{fig:boxplot} groups trading days into quintiles by sentiment and plots the distribution of next-day excess returns in each group, with a red line connecting the group means. If sentiment had predictive power, the group means should move steadily from Q1 (most negative) to Q5 (most positive). For all three methods the means are flat across quintiles, with no clear increasing or decreasing pattern, which matches the regression results.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{subfigure}{0.32\textwidth}
   \centering
@@ -372,16 +373,16 @@ Figure~\ref{fig:boxplot} groups trading days into quintiles by sentiment and plo
   \includegraphics[width=\linewidth]{fig/fig_box_deepseek.png}
   \caption{DeepSeek}
 \end{subfigure}
-\caption{Average excess return by sentiment quintile for the three methods (2026-H1). Days are sorted into five groups from the most negative (Q1) to the most positive (Q5) sentiment; the red line connects the group means.}
+\caption{Mean excess return by sentiment quintile (2026-H1).}
 \label{fig:boxplot}
 \end{figure}
 
-Moving from a single factor to the Carhart model does not change the picture. Table~\ref{tab:carhart} adds each sentiment factor to the four-factor regression for the 2026-H1 window. The sentiment coefficient is close to zero and insignificant for all three methods ($p > 0.25$), and the added explanatory power is negligible ($\Delta R^2 \le 0.003$). The same holds over the full 2021--2026 sample ($n = 1372$), where the sentiment coefficient is 0.0024 ($p=0.289$) for the dictionary and 0.0026 ($p=0.234$) for FinBERT, so the null result is not just due to the short sample.
+Moving from a single factor to the Carhart model does not change the picture. Table~\ref{tab:carhart} adds each sentiment factor to the four-factor regression for the 2026-H1 window, with the ETF excess return on day $t+1$ as the dependent variable. The sentiment coefficient is close to zero and insignificant for all three methods ($p > 0.25$), and the added explanatory power is negligible ($\Delta R^2 \le 0.003$). The baseline four-factor $R^2$ is 0.7755, so the four factors alone already capture most of the variation. The same holds over the full 2021--2026 sample ($n = 1372$), where the sentiment coefficient is 0.0024 ($p=0.289$) for the dictionary and 0.0026 ($p=0.234$) for FinBERT, so the null result is not just due to the short sample.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
-\caption{Carhart four-factor regressions with the sentiment factor added (2026-H1, $n=116$). The dependent variable is the ETF excess return on day $t+1$; $p$-values are in parentheses. The baseline four-factor $R^2$ is 0.7755.}
+\caption{Carhart four-factor regressions with the sentiment factor (2026-H1).}
 \label{tab:carhart}
 \begin{tabular}{lccc}
 \toprule
@@ -401,7 +402,7 @@ $\Delta R^2$ & 0.0027 & 0.0011 & 0.0002 \\
 
 \vspace{0.4em}
 
-\footnotesize Standard errors are Newey--West (HAC). $^{***}$, $^{**}$ indicate significance at the 1\% and 5\% levels.
+\footnotesize $p$-values are in parentheses. Standard errors are Newey--West (HAC). $^{***}$, $^{**}$ indicate significance at the 1\% and 5\% levels.
 \end{table}
 
 % ==================== 5. KEY LEARNING ====================
@@ -424,7 +425,7 @@ In Semester 2 I will focus on consolidating the results, extending the robustnes
 
 Table~\ref{tab:timeline} presents the proposed timeline for Semester 2.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \caption{Proposed timeline for Semester 2.}
